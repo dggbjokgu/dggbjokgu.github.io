@@ -17,6 +17,15 @@ navigation?.querySelectorAll('a').forEach((link) => {
   });
 });
 
+// 화면 크기 변경 시 모바일 메뉴 자동 정리
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1080 && navigation?.classList.contains('is-open')) {
+    menuButton?.setAttribute('aria-expanded', 'false');
+    menuButton?.setAttribute('aria-label', '메뉴 열기');
+    navigation.classList.remove('is-open');
+  }
+}, { passive: true });
+
 // 현재 연도
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
