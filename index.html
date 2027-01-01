@@ -47,6 +47,7 @@
       <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
         <a href="#about">매거진 소개</a>
         <a href="#results">2026 대회결과</a>
+        <a href="#community">소통·이벤트</a>
         <a href="#partners">족구용품·영업장</a>
         <a href="#boards">게시판 안내</a>
         <a href="#stats">연간 리포트</a>
@@ -152,6 +153,7 @@
             <div class="info-icon" aria-hidden="true">★</div>
             <h3>매일 이어지는 소통</h3>
             <p>일일 #출석부, #저녁인사, #족구사진/동영상, #밴드이벤트를 통해 동호인 간 따뜻한 교류가 이어집니다.</p>
+            <a class="inline-link" href="#community">소통 소식 바로보기 <span aria-hidden="true">↓</span></a>
           </article>
           <article class="info-card">
             <span class="info-num">03</span>
@@ -211,12 +213,54 @@
       </div>
     </section>
 
-    <!-- 03 GEAR & PARTNER BUSINESSES -->
+    <!-- 03 DAILY COMMUNITY -->
+    <section class="community-section section-pad" id="community">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker"><span>03</span> DAILY COMMUNITY</div>
+            <h2>매일 이어지는 소통</h2>
+          </div>
+          <p>
+            일일 #출석부(254일), #저녁인사(13건), #족구사진/동영상(118건), #밴드이벤트(21건)까지<br>
+            동호인 간 따뜻한 일상과 현장 기록을 한곳에서 살펴보세요.
+          </p>
+        </div>
+
+        <div class="results-toolbar">
+          <div class="filter-pills comm-pills" role="tablist" aria-label="소통 게시판 선택">
+            <button type="button" class="pill is-active" data-comm-key="attendance">#출석부 (254)</button>
+            <button type="button" class="pill" data-comm-key="evening">#저녁인사 (13)</button>
+            <button type="button" class="pill" data-comm-key="media">#족구사진/동영상 (118)</button>
+            <button type="button" class="pill" data-comm-key="events">#밴드이벤트 (21)</button>
+          </div>
+          <div class="search-box">
+            <label class="sr-only" for="comm-search">소통 게시글 검색</label>
+            <input id="comm-search" type="search" placeholder="제목·내용·날짜 검색 (예: 12월, 북구, 이벤트)">
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="comm-count">표시 중 0건</span>
+          <a id="comm-board-link" class="band-post-link" href="https://www.band.us/band/59244657/hashtag/%EC%B6%9C%EC%84%9D%EB%B6%80" target="_blank" rel="noopener noreferrer">
+            밴드 #출석부 전체 보기 ↗
+          </a>
+        </div>
+
+        <div id="comm-grid" class="comm-grid"></div>
+
+        <div class="results-more-wrap">
+          <button type="button" id="comm-more" class="button button-outline" hidden>소통 글 더 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 GEAR & PARTNER BUSINESSES -->
     <section class="partners-section section-pad" id="partners">
       <div class="shell">
         <div class="section-heading">
           <div>
-            <div class="section-kicker"><span>03</span> GEAR &amp; PARTNERS</div>
+            <div class="section-kicker"><span>04</span> GEAR &amp; PARTNERS</div>
             <h2>족구용품 &amp; 협력 영업장 (55곳)</h2>
           </div>
           <p>
@@ -274,12 +318,12 @@
       </div>
     </section>
 
-    <!-- 04 BAND BOARDS -->
+    <!-- 05 BAND BOARDS -->
     <section class="boards-section section-pad" id="boards">
       <div class="shell">
         <div class="section-heading">
           <div>
-            <div class="section-kicker"><span>04</span> BAND DIRECTORY</div>
+            <div class="section-kicker"><span>05</span> BAND DIRECTORY</div>
             <h2>밴드 15개 게시판 · 해시태그</h2>
           </div>
           <p>
@@ -305,7 +349,7 @@
       <div class="shell">
         <div class="section-heading">
           <div>
-            <div class="section-kicker"><span>05</span> 2026 REPORT</div>
+            <div class="section-kicker"><span>06</span> 2026 REPORT</div>
             <h2>2026년 연간 활동 리포트</h2>
           </div>
           <p>
@@ -357,7 +401,7 @@
     <section class="join-section section-pad" id="join">
       <div class="shell join-panel">
         <div class="join-copy">
-          <div class="section-kicker"><span>06</span> COMMUNITY &amp; PRIVACY</div>
+          <div class="section-kicker"><span>07</span> COMMUNITY &amp; PRIVACY</div>
           <h2>대구·경북 족구인과<br><em>함께하세요.</em></h2>
           <p>
             대구경북족구매거진은 초대를 통해 가입할 수 있는 비공개 네이버 밴드입니다.

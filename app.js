@@ -148,6 +148,100 @@ if (DATA) {
 
   renderResults();
 
+  // 1-2. 매일 이어지는 소통 (#출석부, #저녁인사, #족구사진/동영상, #밴드이벤트)
+  const COMM_META = {
+    attendance: { label: '#출석부', url: 'https://www.band.us/band/59244657/hashtag/%EC%B6%9C%EC%84%9D%EB%B6%80' },
+    evening:    { label: '#저녁인사', url: 'https://www.band.us/band/59244657/hashtag/%EC%A0%80%EB%85%81%EC%9D%B8%EC%82%AC' },
+    media:      { label: '#족구사진/동영상', url: 'https://www.band.us/band/59244657/hashtag/%EC%A1%B1%EA%B5%AC%EC%82%AC%EC%A7%84%2F%EB%8F%99%EC%98%81%EC%83%81' },
+    events:     { label: '#밴드이벤트', url: 'https://www.band.us/band/59244657/hashtag/%EB%B0%B4%EB%93%9C%EC%9D%B4%EB%B2%A4%ED%8A%B8' },
+  };
+  let activeCommKey = 'attendance';
+  let commQuery = '';
+  let commLimit = 9;
+
+  const commGrid = document.querySelector('#comm-grid');
+  const commCountEl = document.querySelector('#comm-count');
+  const commMoreBtn = document.querySelector('#comm-more');
+  const commSearchInput = document.querySelector('#comm-search');
+  const commBoardLink = document.querySelector('#comm-board-link');
+
+  function renderCommunity() {
+    if (!commGrid || !DATA.community) return;
+    const bucket = DATA.community[activeCommKey] || { total: 0, items: [] };
+    const meta = COMM_META[activeCommKey] || COMM_META.attendance;
+    const q = commQuery.trim().toLowerCase();
+
+    const filtered = bucket.items.filter((item) => {
+      if (!q) return true;
+      return `${item.title} ${item.excerpt} ${item.date}`.toLowerCase().includes(q);
+    });
+
+    if (commCountEl) {
+      const note = bucket.total > bucket.items.length ? ` (최근 ${bucket.items.length}건 중 표시 · 2026 전체 ${bucket.total}건)` : ` (2026 전체 ${bucket.total}건)`;
+      commCountEl.innerHTML = `<b>${escapeHtml(meta.label)}</b> ${filtered.length}건${note}`;
+    }
+    if (commBoardLink) {
+      commBoardLink.href = meta.url;
+      commBoardLink.textContent = `밴드 ${meta.label} 전체 보기 ↗`;
+    }
+
+    const slice = filtered.slice(0, commLimit);
+    if (!slice.length) {
+      commGrid.innerHTML = '<p style="grid-column:1/-1;color:#5c687c;padding:24px 0;">검색 조건에 맞는 게시글이 없습니다.</p>';
+    } else {
+      commGrid.innerHTML = slice.map((item) => `
+        <a class="comm-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="comm-top">
+            <span class="comm-tag">${escapeHtml(item.tag)}</span>
+            ${item.isResult ? '<span class="badge badge-award">당첨 결과</span>' : ''}
+            <span class="comm-date">${escapeHtml(item.date)}</span>
+          </div>
+          <div class="comm-title">${escapeHtml(item.title)}</div>
+          ${item.excerpt ? `<p class="comm-excerpt">${escapeHtml(item.excerpt)}</p>` : ''}
+          <div class="comm-foot">
+            <span class="comm-stats">
+              <span>댓글 ${item.comments.toLocaleString()}</span>
+              <span>읽음 ${item.reads.toLocaleString()}</span>
+            </span>
+            <span class="band-post-link">원글 보기 ↗</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    if (commMoreBtn) {
+      if (filtered.length > commLimit) {
+        commMoreBtn.hidden = false;
+        commMoreBtn.textContent = `${meta.label} 더 보기 (${filtered.length - commLimit}건 남음)`;
+      } else {
+        commMoreBtn.hidden = true;
+      }
+    }
+  }
+
+  document.querySelectorAll('.comm-pills .pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.comm-pills .pill').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeCommKey = btn.dataset.commKey || 'attendance';
+      commLimit = 9;
+      renderCommunity();
+    });
+  });
+
+  commSearchInput?.addEventListener('input', () => {
+    commQuery = commSearchInput.value;
+    commLimit = 15;
+    renderCommunity();
+  });
+
+  commMoreBtn?.addEventListener('click', () => {
+    commLimit += 12;
+    renderCommunity();
+  });
+
+  renderCommunity();
+
   // 2. 족구용품 소식 렌더링
   const gearGrid = document.querySelector('#gear-grid');
   if (gearGrid && Array.isArray(DATA.gear)) {
