@@ -119,9 +119,9 @@ if (DATA) {
     }
   }
 
-  document.querySelectorAll('.results-toolbar .pill').forEach((btn) => {
+  document.querySelectorAll('#results .filter-pills .pill').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.results-toolbar .pill').forEach((b) => b.classList.remove('is-active'));
+      document.querySelectorAll('#results .filter-pills .pill').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       activeGroup = btn.dataset.group || '전체';
       visibleLimit = 12;
