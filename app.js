@@ -177,7 +177,7 @@ if (DATA) {
     });
 
     if (commCountEl) {
-      const note = bucket.total > bucket.items.length ? ` (최근 ${bucket.items.length}건 중 표시 · 2026 전체 ${bucket.total}건)` : ` (2026 전체 ${bucket.total}건)`;
+      const note = bucket.total > bucket.items.length ? ` (최신 ${bucket.items.length}건 중 표시 · 누적 ${bucket.total}건)` : ` (누적 ${bucket.total}건)`;
       commCountEl.innerHTML = `<b>${escapeHtml(meta.label)}</b> ${filtered.length}건${note}`;
     }
     if (commBoardLink) {
@@ -193,6 +193,7 @@ if (DATA) {
         <a class="comm-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
           <div class="comm-top">
             <span class="comm-tag">${escapeHtml(item.tag)}</span>
+            ${item.isNew2027 ? '<span class="badge badge-league">2027 NEW</span>' : ''}
             ${item.isResult ? '<span class="badge badge-award">당첨 결과</span>' : ''}
             <span class="comm-date">${escapeHtml(item.date)}</span>
           </div>
