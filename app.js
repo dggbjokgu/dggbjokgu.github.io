@@ -21,6 +21,23 @@ navigation?.querySelectorAll('a').forEach((link) => {
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+// 맨 위로 이동 버튼 (하단 고정 + 푸터 버튼)
+const scrollTopFloat = document.querySelector('#scroll-top-btn');
+const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function toggleScrollTopBtn() {
+  if (!scrollTopFloat) return;
+  scrollTopFloat.classList.toggle('is-visible', window.scrollY > 320);
+}
+window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+toggleScrollTopBtn();
+
+document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  });
+});
+
 // 데이터 렌더링
 const DATA = window.MAGAZINE_DATA;
 
