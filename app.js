@@ -148,7 +148,116 @@ if (DATA) {
 
   renderResults();
 
-  // 2. 밴드 15개 게시판 렌더링
+  // 2. 족구용품 소식 렌더링
+  const gearGrid = document.querySelector('#gear-grid');
+  if (gearGrid && Array.isArray(DATA.gear)) {
+    gearGrid.innerHTML = DATA.gear.map((g) => `
+      <a class="gear-card" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="gear-meta">
+          <span class="gear-tag">#족구용품</span>
+          <span>${escapeHtml(g.date)}</span>
+        </div>
+        <div class="gear-title">${escapeHtml(g.title)}</div>
+        ${g.summary ? `<p class="gear-summary">${escapeHtml(g.summary)}</p>` : ''}
+        <span class="gear-link">밴드에서 자세히 보기 ↗</span>
+      </a>
+    `).join('');
+  }
+
+  // 3. 동호인 협력 영업장 (55곳) 검색 & 필터
+  let activeBizGroup = '전체';
+  let bizQuery = '';
+  let bizLimit = 12;
+
+  const bizGrid = document.querySelector('#biz-grid');
+  const bizCountEl = document.querySelector('#biz-count');
+  const bizMoreBtn = document.querySelector('#biz-more');
+  const bizSearchInput = document.querySelector('#biz-search');
+
+  function formatTelHref(phoneText) {
+    const digits = String(phoneText || '').replace(/[^0-9+]/g, '');
+    return digits ? `tel:${digits}` : '#';
+  }
+
+  function renderBusinesses() {
+    if (!bizGrid || !Array.isArray(DATA.businesses)) return;
+    const q = bizQuery.trim().toLowerCase();
+    const filtered = DATA.businesses.filter((b) => {
+      if (activeBizGroup !== '전체' && b.group !== activeBizGroup) return false;
+      if (q) {
+        const hay = `${b.shop} ${b.cat} ${b.group} ${b.owner} ${b.team} ${b.phone} ${b.addr} ${b.note}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (bizCountEl) {
+      bizCountEl.innerHTML = `총 <b>${filtered.length}곳</b> 표시 중 (전체 ${DATA.businesses.length}곳)`;
+    }
+
+    const slice = filtered.slice(0, bizLimit);
+    if (!slice.length) {
+      bizGrid.innerHTML = '<p style="grid-column:1/-1;color:#5c687c;padding:24px 0;">조건에 맞는 협력 영업장이 없습니다. 검색어나 업종 필터를 조정해 보세요.</p>';
+    } else {
+      bizGrid.innerHTML = slice.map((b) => `
+        <article class="biz-card">
+          <div class="biz-top">
+            <span class="biz-group">${escapeHtml(b.group)}</span>
+            ${b.team ? `<span class="biz-team">${escapeHtml(b.team)}</span>` : ''}
+          </div>
+          <div class="biz-name">${escapeHtml(b.shop)}</div>
+          <div class="biz-cat">${escapeHtml(b.cat)}</div>
+          <div class="biz-info">
+            ${b.owner ? `<div class="biz-row"><b>대표자</b><span>${escapeHtml(b.owner)}</span></div>` : ''}
+            ${b.addr ? `<div class="biz-row"><b>주소</b><span>${escapeHtml(b.addr)}</span></div>` : ''}
+            ${b.phones && b.phones.length ? `
+              <div class="biz-phones">
+                ${b.phones.map((ph) => `<a class="tel-btn" href="${formatTelHref(ph)}">📞 ${escapeHtml(ph)}</a>`).join('')}
+              </div>
+            ` : ''}
+            ${b.note ? `<p class="biz-note">${escapeHtml(b.note)}</p>` : ''}
+          </div>
+          <div class="biz-foot">
+            <a class="band-post-link" href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">밴드 명함 원글 ↗</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    if (bizMoreBtn) {
+      if (filtered.length > bizLimit) {
+        bizMoreBtn.hidden = false;
+        bizMoreBtn.textContent = `협력 영업장 더 보기 (${filtered.length - bizLimit}곳 남음)`;
+      } else {
+        bizMoreBtn.hidden = true;
+      }
+    }
+  }
+
+  document.querySelectorAll('.biz-pills .pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.biz-pills .pill').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeBizGroup = btn.dataset.bizGroup || '전체';
+      bizLimit = 12;
+      renderBusinesses();
+    });
+  });
+
+  bizSearchInput?.addEventListener('input', () => {
+    bizQuery = bizSearchInput.value;
+    bizLimit = 24;
+    renderBusinesses();
+  });
+
+  bizMoreBtn?.addEventListener('click', () => {
+    bizLimit += 18;
+    renderBusinesses();
+  });
+
+  renderBusinesses();
+
+  // 4. 밴드 15개 게시판 렌더링
   let activeBoardCat = '전체';
   const boardsGrid = document.querySelector('#boards-grid');
 
